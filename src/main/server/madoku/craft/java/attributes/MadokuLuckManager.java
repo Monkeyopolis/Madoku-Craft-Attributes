@@ -20,7 +20,6 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -211,7 +210,7 @@ public final class MadokuLuckManager {
 			applyManagedCropDrops((RandomSource) null, stacks);
 			return;
 		}
-		ItemInstance toolInstance = lootContext.getOptional(LootContextParams.TOOL);
+		ItemStack toolInstance = lootContext.getOptionalParameter(LootContextParams.TOOL);
 		ItemStack tool = toolInstance instanceof ItemStack itemStack ? itemStack : null;
 		applyManagedCropDrops(lootContext.getRandom(), stacks, tool);
 	}

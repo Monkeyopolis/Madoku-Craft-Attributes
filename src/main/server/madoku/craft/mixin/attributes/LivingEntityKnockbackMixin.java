@@ -14,22 +14,41 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LivingEntityKnockbackMixin {
 	@Unique
 	private double madokuCraft$configuredKnockbackVerticalY = Double.NaN;
+	@Unique
+	private DamageSource madokuCraft$currentDamageSource;
+
+	@Inject(method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("HEAD"))
+	private void madokuCraft$captureDamageSource(
+		net.minecraft.server.level.ServerLevel level,
+		DamageSource source,
+		float amount,
+		org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> callbackInfo
+	) {
+		this.madokuCraft$currentDamageSource = source;
+	}
+
+	@Inject(method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z", at = @At("RETURN"))
+	private void madokuCraft$clearDamageSource(
+		net.minecraft.server.level.ServerLevel level,
+		DamageSource source,
+		float amount,
+		org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> callbackInfo
+	) {
+		this.madokuCraft$currentDamageSource = null;
+	}
 
 	@Inject(
-		method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V",
+		method = "knockback(DDD)V",
 		at = @At("HEAD")
 	)
 	private void madokuCraft$prepareHorizontalOnlyKnockback(
 		double strength,
 		double x,
 		double z,
-		DamageSource source,
-		float knockbackResistance,
-		boolean wasDamaged,
 		CallbackInfo callbackInfo
 	) {
 		this.madokuCraft$configuredKnockbackVerticalY = Double.NaN;
-		double configuredContribution = EnchantBooksAPIManager.resolveConfiguredKnockbackVerticalContribution(source);
+		double configuredContribution = EnchantBooksAPIManager.resolveConfiguredKnockbackVerticalContribution(this.madokuCraft$currentDamageSource);
 		if (configuredContribution <= 0.0D) return;
 
 		LivingEntity target = (LivingEntity) (Object) this;
@@ -47,7 +66,7 @@ public abstract class LivingEntityKnockbackMixin {
 	}
 
 	@Inject(
-		method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V",
+		method = "knockback(DDD)V",
 		at = @At("RETURN")
 	)
 	private void madokuCraft$removeConfiguredVerticalIncrease(CallbackInfo callbackInfo) {

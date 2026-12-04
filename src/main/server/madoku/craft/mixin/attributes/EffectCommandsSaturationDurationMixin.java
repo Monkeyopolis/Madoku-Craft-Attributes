@@ -12,10 +12,10 @@ import madoku.craft.java.attributes.HungerAPIManager;
 @Mixin(EffectCommands.class)
 public abstract class EffectCommandsSaturationDurationMixin {
 	@Redirect(
-		method = "computeDurationInTicks",
+		method = "giveEffect",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/world/effect/MobEffect;isInstantaneous()Z"
+			target = "Lnet/minecraft/world/effect/MobEffect;isInstantenous()Z"
 		)
 	)
 	private static boolean madokuCraft$overrideSaturationInstantDuration(MobEffect effect) {
@@ -23,7 +23,7 @@ public abstract class EffectCommandsSaturationDurationMixin {
 			// Treat saturation as a timed effect for command duration conversion (seconds -> ticks).
 			return false;
 		}
-		return effect.isInstantaneous();
+		return effect.isInstantenous();
 	}
 }
 

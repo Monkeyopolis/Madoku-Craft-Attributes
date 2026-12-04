@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "madoku.craft.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "attributes.ChangeItemDamageSoulSpeedMixin",
     "attributes.EffectCommandsSaturationDurationMixin",
