@@ -1,0 +1,12 @@
+package madoku.craft.java.attributes;
+
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+
+/** Optional bridge for external or transitional systems that modify armor effectiveness. */
+@FunctionalInterface
+public interface ArmorFeatureAdapter {
+	double resolveBreachArmorEffectiveness(LivingEntity target, DamageSource source);
+	/** Resolves the armor-point step used by the custom armor reduction formula. */
+	default double resolveArmorPointStep() { return 0.15D; }
+}

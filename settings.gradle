@@ -9,5 +9,8 @@ pluginManagement {
 	}
 }
 
-rootProject.name = 'Madoku Craft Attributes'
+rootProject.name = "madoku-craft-attributes"
 
+if (gradle.parent == null) {
+	includeBuild("../core")
+}

@@ -3,29 +3,35 @@
   "package": "madoku.craft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BlockItemPlacedBlocksMixin",
-    "BlockLuckContextMixin",
-    "EffectCommandsSaturationDurationMixin",
-    "FoodDataStarvationDamageMixin",
-    "ItemFoodGateMixin",
-    "LivingEntityArmorDamageMixin",
-    "LivingEntityEffectAttributeOverrideMixin",
-    "LivingEntityEffectMixin",
-    "LivingEntityLuckLootMixin",
-    "LivingEntityMaxAirSupplyMixin",
-    "LootTableLuckMixin",
-    "MobEffectTickOverrideMixin",
-    "PlayerEatGateMixin",
-    "PlayerLuckCriticalHitMixin",
-    "PlayerSprintGateMixin",
-    "SaturationMobEffectMixin",
-    "ServerPlayerDrowningDamageMixin"
+    "attributes.ChangeItemDamageSoulSpeedMixin",
+    "attributes.EffectCommandsSaturationDurationMixin",
+    "attributes.EnchantmentAttributeEffectMixin",
+    "attributes.EnchantmentHelperMendingMixin",
+    "attributes.EnchantmentMaximumLevelMixin",
+    "attributes.EntityAirSupplyMaximumMixin",
+    "attributes.FoodDataSaturationDisableMixin",
+    "attributes.FoodDataStarvationDamageMixin",
+    "attributes.FoodPropertiesNutritionMixin",
+    "attributes.ItemFoodGateMixin",
+    "attributes.MadokuArmorDamageMixin",
+    "attributes.LivingEntityEffectAttributeOverrideMixin",
+    "attributes.LivingEntityEffectMixin",
+    "attributes.LivingEntityKnockbackMixin",
+    "attributes.LootPoolSingletonContainerEntryMixin",
+    "attributes.LootTableLuckMixin",
+    "attributes.MobEffectTickOverrideMixin",
+    "attributes.PlayerEatGateMixin",
+    "attributes.PlayerExperienceCurveMixin",
+    "attributes.PlayerFoodExhaustionMixin",
+    "attributes.PlayerLuckCriticalHitMixin",
+    "attributes.ProjectileWeaponInfinityMixin",
+    "attributes.SaturationMobEffectMixin",
+    "attributes.ServerPlayerTeleportHungerMixin"
   ],
   "client": [
-    "client.ItemFoodClientGateMixin",
-    "client.PlayerEatClientGateMixin"
+    "attributes.HudFoodLevelMixin",
+    "attributes.ItemFoodClientGateMixin",
+    "attributes.PlayerEatClientGateMixin"
   ],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  "injectors": { "defaultRequire": 1 }
 }
