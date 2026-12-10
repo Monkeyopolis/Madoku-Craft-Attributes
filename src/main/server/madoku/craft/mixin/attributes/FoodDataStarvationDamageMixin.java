@@ -71,7 +71,7 @@ public abstract class FoodDataStarvationDamageMixin {
 		method = "tick",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/server/level/ServerPlayer;heal(F)V"
+			target = "Lnet/minecraft/server/level/ServerPlayer;healNaturally(F)V"
 		)
 	)
 	private void madokuCraft$preventVanillaNaturalRegen(
@@ -81,7 +81,7 @@ public abstract class FoodDataStarvationDamageMixin {
 		if (HealthAPIManager.isEnabled()) {
 			return;
 		}
-		player.heal(amount);
+		player.healNaturally(amount);
 	}
 }
 
